@@ -1,0 +1,73 @@
+
+{
+  "kind": "collectionType",
+  "collectionName": "order_items",
+  "info": {
+    "singularName": "order-item",
+    "pluralName": "order-items",
+    "displayName": "OrderItem"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "productName": {
+      "type": "string",
+      "required": true
+    },
+    "sku": {
+      "type": "string",
+      "required": true
+    },
+    "variantSku": {
+      "type": "string"
+    },
+    "variantSpecifications": {
+      "type": "json"
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true
+    },
+    "unitPrice": {
+      "type": "integer",
+      "required": true
+    },
+    "taxAmount": {
+      "type": "integer",
+      "default": 0
+    },
+    "lineTotal": {
+      "type": "integer",
+      "required": true
+    },
+    "selectedMaterial": {
+      "type": "string"
+    },
+    "selectedSize": {
+      "type": "string"
+    },
+    "selectedColor": {
+      "type": "string"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "order_items"
+    },
+    "product_variant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-variant.product-variant",
+      "inversedBy": "order_items"
+    },
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "order_items"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "kind": "collectionType",
+  "collectionName": "quotations",
+  "info": {
+    "singularName": "quotation",
+    "pluralName": "quotations",
+    "displayName": "Quotation"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "quotationNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "subtotal": {
+      "type": "integer"
+    },
+    "taxAmount": {
+      "type": "integer"
+    },
+    "totalAmount": {
+      "type": "integer"
+    },
+    "currency": {
+      "type": "string",
+      "default": "INR"
+    },
+    "deliveryDays": {
+      "type": "integer"
+    },
+    "validUntil": {
+      "type": "datetime"
+    },
+    "termsAndConditions": {
+      "type": "text"
+    },
+    "quotationStatus": {
+      "type": "enumeration",
+      "enum": [
+        "draft",
+        "issued",
+        "accepted",
+        "rejected",
+        "expired",
+        "awaiting_payment",
+        "paid",
+        "in_production",
+        "completed",
+        "cancelled"
+      ]
+    },
+    "issuedAt": {
+      "type": "datetime"
+    },
+    "acceptedAt": {
+      "type": "datetime"
+    },
+    "custom_request": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::custom-request.custom-request"
+    },
+    "quotation_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::quotation-item.quotation-item"
+    }
+  }
+}

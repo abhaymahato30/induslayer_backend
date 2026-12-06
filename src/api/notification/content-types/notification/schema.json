@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "notifications",
+  "info": {
+    "singularName": "notification",
+    "pluralName": "notifications",
+    "displayName": "Notification"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "message": {
+      "type": "text",
+      "required": true
+    },
+    "notificationType": {
+      "type": "enumeration",
+      "enum": [
+        "order",
+        "payment",
+        "quotation",
+        "custom_request",
+        "general"
+      ]
+    },
+    "isRead": {
+      "type": "boolean",
+      "default": false
+    },
+    "sentAt": {
+      "type": "datetime"
+    },
+    "channel": {
+      "type": "enumeration",
+      "enum": [
+        "in_app",
+        "email",
+        "both"
+      ]
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::customer.customer"
+    }
+  }
+}

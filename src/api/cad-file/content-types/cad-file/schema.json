@@ -1,0 +1,55 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cad_files",
+  "info": {
+    "singularName": "cad-file",
+    "pluralName": "cad-files",
+    "displayName": "CADFile"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fileName": {
+      "type": "string",
+      "required": true
+    },
+    "originalFileName": {
+      "type": "string",
+      "required": true
+    },
+    "fileKey": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "mimeType": {
+      "type": "string",
+      "required": true
+    },
+    "fileSizeBytes": {
+      "type": "integer",
+      "required": true
+    },
+    "fileExtension": {
+      "type": "string"
+    },
+    "checksumSha256": {
+      "type": "string"
+    },
+    "uploadedAt": {
+      "type": "datetime"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "custom_request": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::custom-request.custom-request",
+      "inversedBy": "cad_file"
+    }
+  }
+}

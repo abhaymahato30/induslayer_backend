@@ -1,0 +1,72 @@
+{
+  "kind": "collectionType",
+  "collectionName": "customers",
+  "info": {
+    "singularName": "customer",
+    "pluralName": "customers",
+    "displayName": "customer"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fullName": {
+      "type": "string",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "companyName": {
+      "type": "string"
+    },
+    "gstin": {
+      "type": "string"
+    },
+    "customerType": {
+      "type": "enumeration",
+      "enum": [
+        "individual",
+        "business"
+      ]
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+"orders": {
+  "type": "relation",
+  "relation": "oneToMany",
+  "target": "api::order.order",
+  "mappedBy": "customer"
+},
+    "custom_requests": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::custom-request.custom-request"
+    },
+    "addresses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::address.address"
+    },
+    "notifications": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::notification.notification"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "customer"
+    },
+    "carts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::cart.cart",
+      "mappedBy": "customer"
+    }
+  }
+}

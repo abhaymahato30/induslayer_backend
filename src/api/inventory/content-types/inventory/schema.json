@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "inventories",
+  "info": {
+    "singularName": "inventory",
+    "pluralName": "inventories",
+    "displayName": "Inventory"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "reservedQuantity": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "lowStockThreshold": {
+      "type": "integer",
+      "default": 5,
+      "min": 0
+    },
+    "allowBackorder": {
+      "type": "boolean",
+      "default": false
+    },
+    "quantity": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "lastRestockedAt": {
+      "type": "datetime"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::product.product",
+      "inversedBy": "inventory"
+    },
+    "product_variant": {
+  "type": "relation",
+  "relation": "oneToOne",
+  "target": "api::product-variant.product-variant",
+  "inversedBy": "inventory"
+},
+    "isLowStock": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

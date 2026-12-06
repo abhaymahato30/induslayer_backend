@@ -1,0 +1,69 @@
+
+{
+  "kind": "collectionType",
+  "collectionName": "payments",
+  "info": {
+    "singularName": "payment",
+    "pluralName": "payments",
+    "displayName": "Payment"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "paymentReference": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "gatewayOrderId": {
+      "type": "string"
+    },
+    "gatewayPaymentId": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "integer",
+      "required": true
+    },
+    "currency": {
+      "type": "string",
+      "default": "INR"
+    },
+    "paymentMethod": {
+      "type": "enumeration",
+      "enum": [
+        "upi",
+        "card",
+        "netbanking",
+        "wallet",
+        "other"
+      ]
+    },
+    "paymentStatus": {
+      "type": "enumeration",
+      "enum": [
+        "created",
+        "pending",
+        "authorized",
+        "captured",
+        "failed",
+        "refunded"
+      ],
+      "default": "created"
+    },
+    "failureReason": {
+      "type": "text"
+    },
+    "paidAt": {
+      "type": "datetime"
+    },
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "payments"
+    }
+  }
+}

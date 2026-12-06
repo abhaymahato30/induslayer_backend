@@ -1,0 +1,88 @@
+{
+  "kind": "collectionType",
+  "collectionName": "custom_requests",
+  "info": {
+    "singularName": "custom-request",
+    "pluralName": "custom-requests",
+    "displayName": "CustomRequest"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "requestNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "material": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true
+    },
+    "finish": {
+      "type": "string"
+    },
+    "lengthMm": {
+      "type": "decimal"
+    },
+    "widthMm": {
+      "type": "decimal"
+    },
+    "heightMm": {
+      "type": "decimal"
+    },
+    "technicalRequirements": {
+      "type": "text"
+    },
+    "dueDate": {
+      "type": "date"
+    },
+    "quotationStatus": {
+      "type": "enumeration",
+      "enum": [
+        "submitted",
+        "under_review",
+        "more_information_required",
+        "quoted",
+        "accepted",
+        "rejected",
+        "awaiting_payment",
+        "in_production",
+        "completed"
+      ]
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::customer.customer"
+    },
+    "cad_file": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::cad-file.cad-file",
+      "mappedBy": "custom_request"
+    },
+    "cad_files": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::cad-file.cad-file"
+    },
+    "quotations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::quotation.quotation"
+    }
+  }
+}

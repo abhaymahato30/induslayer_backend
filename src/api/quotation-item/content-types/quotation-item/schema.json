@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "quotation_items",
+  "info": {
+    "singularName": "quotation-item",
+    "pluralName": "quotation-items",
+    "displayName": "QuotationItem"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "description": {
+      "type": "string",
+      "required": true
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true
+    },
+    "unitPrice": {
+      "type": "integer",
+      "required": true
+    },
+    "taxAmount": {
+      "type": "integer",
+      "default": 0
+    },
+    "lineTotal": {
+      "type": "integer",
+      "required": true
+    },
+    "material": {
+      "type": "string"
+    },
+    "specification": {
+      "type": "text"
+    },
+    "quotation": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::quotation.quotation"
+    }
+  }
+}
