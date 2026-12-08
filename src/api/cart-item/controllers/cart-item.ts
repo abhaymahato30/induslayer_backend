@@ -141,8 +141,9 @@ export default factories.createCoreController(
           );
         }
 
-        const unitPrice =
-          variant?.price != null ? variant.price : product.price;
+          const unitPrice = variant
+  ? variant.price
+  : product.price;
 
         if (!Number.isInteger(unitPrice) || unitPrice < 0) {
           return ctx.badRequest(
@@ -438,8 +439,9 @@ export default factories.createCoreController(
           );
         }
 
-        const unitPrice =
-          variant?.price != null ? variant.price : product.price;
+          const unitPrice = variant
+  ? variant.price
+  : product.price;
 
         if (!Number.isInteger(unitPrice) || unitPrice < 0) {
           return ctx.badRequest(

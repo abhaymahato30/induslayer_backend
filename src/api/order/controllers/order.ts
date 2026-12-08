@@ -521,13 +521,17 @@ export default factories.createCoreController(
               fail(409, `The selected variant for ${product.name} is invalid.`);
             }
 
-            const unitPrice = Number(
-              variant ? variant.price : product.price
-            );
+           const unitPrice = variant
+  ? variant.price
+  : product.price;
 
-            if (!Number.isInteger(unitPrice) || unitPrice < 0) {
-              fail(409, `Invalid current price for ${product.name}.`);
-            }
+if (
+  typeof unitPrice !== 'number' ||
+  !Number.isSafeInteger(unitPrice) ||
+  unitPrice < 0
+) {
+  fail(409, `Invalid current price for ${product.name}.`);
+}
 
             const inventory = variant
               ? variant.inventory

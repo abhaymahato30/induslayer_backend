@@ -89,11 +89,9 @@ export default factories.createCoreController(
         ) {
           unavailableReason = 'Please select a product variant';
         } else {
-          const currentPrice =
-            variant?.price !== null && variant?.price !== undefined
-              ? variant.price
-              : product.price;
-
+          const currentPrice = variant
+  ? variant.price
+  : product.price;
           if (
             typeof currentPrice !== 'number' ||
             !Number.isInteger(currentPrice) ||
