@@ -1097,8 +1097,8 @@ export interface ApiPaymentPayment extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     currency: Schema.Attribute.String & Schema.Attribute.DefaultTo<'INR'>;
     failureReason: Schema.Attribute.Text;
-    gatewayOrderId: Schema.Attribute.String;
-    gatewayPaymentId: Schema.Attribute.String;
+    gatewayOrderId: Schema.Attribute.String & Schema.Attribute.Unique;
+    gatewayPaymentId: Schema.Attribute.String & Schema.Attribute.Unique;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',

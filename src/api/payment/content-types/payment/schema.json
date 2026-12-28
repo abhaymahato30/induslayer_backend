@@ -1,4 +1,3 @@
-
 {
   "kind": "collectionType",
   "collectionName": "payments",
@@ -18,10 +17,12 @@
       "unique": true
     },
     "gatewayOrderId": {
-      "type": "string"
+      "type": "string",
+      "unique": true
     },
     "gatewayPaymentId": {
-      "type": "string"
+      "type": "string",
+      "unique": true
     },
     "amount": {
       "type": "integer",
